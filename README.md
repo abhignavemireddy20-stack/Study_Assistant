@@ -2,6 +2,8 @@
 
 An AI-powered study assistant that helps learners understand questions in simple, approachable language. It uses Google's Gemini API and a Gradio interface, with two response styles to suit different learning needs.
 
+**Live app:** [Try Study Assistant on Render](https://study-assistant-8mih.onrender.com)
+
 ## Features
 
 - **Ask questions in natural language** — enter a topic or question in the interface.
@@ -57,7 +59,7 @@ cd Study_Assistant
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1
+.venv\\Scripts\\Activate.ps1
 ```
 
 **macOS / Linux:**
@@ -98,6 +100,17 @@ python app.py
 ```
 
 The Gradio server uses port `7860` by default. Open the local URL printed in your terminal (typically `http://localhost:7860`).
+
+## Deployment
+
+The application is configured for Render using `render.yaml`.
+
+- **Live URL:** [https://study-assistant-8mih.onrender.com](https://study-assistant-8mih.onrender.com)
+- **Build command:** `pip install -r requirements.txt`
+- **Start command:** `python app.py`
+- **Required environment variable:** `GEMINI_API_KEY` (configure it in the Render dashboard; never commit the key).
+
+Render reported the latest deployment as live on 22 December 2026. The live interface and Gemini response flow should still be tested manually after deployment.
 
 ## Configuration
 
