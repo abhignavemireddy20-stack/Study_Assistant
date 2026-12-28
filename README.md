@@ -1,8 +1,6 @@
 # Study Assistant — Gemini-Powered Learning Helper
 
 Study Assistant is a lightweight AI learning application built with Python and Gradio. Learners enter a question and choose between two response styles—Friendly or Academic—before the application sends the prompt to Google's Gemini API and displays the generated explanation.
-
-<text></text>
 **Live app:** [Try Study Assistant on Render](https://study-assistant-8mih.onrender.com)
 
 ## Features
