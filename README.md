@@ -1,36 +1,49 @@
-# Study Assistant
+# Study Assistant — Gemini-Powered Learning Helper
 
-An AI-powered study assistant that helps learners understand questions in simple, approachable language. It uses Google's Gemini API and a Gradio interface, with two response styles to suit different learning needs.
+Study Assistant is a lightweight AI learning application built with Python and Gradio. Learners enter a question and choose between two response styles—Friendly or Academic—before the application sends the prompt to Google's Gemini API and displays the generated explanation.
 
+<text></text>
 **Live app:** [Try Study Assistant on Render](https://study-assistant-8mih.onrender.com)
 
 ## Features
 
-- **Ask questions in natural language** — enter a topic or question in the interface.
-- **Choose a response style** — switch between two assistant personalities:
-  - **Friendly:** encouraging, beginner-friendly explanations with relatable analogies and examples.
-  - **Academic:** a more formal, detailed, university-style explanation.
-- **Understanding-focused responses** — the assistant is instructed to finish with a follow-up question to check understanding.
-- **Configurable output** — generation settings include a controlled temperature and response-token limit.
+- **Natural-language questions** — enter a topic or question in the Gradio interface.
+- **Two response styles:**
+  - **Friendly:** encouraging, beginner-oriented explanations with relatable analogies and examples.
+  - **Academic:** a more formal and detailed university-style explanation.
+- **Understanding-focused prompt design** — both styles instruct the model to end with a follow-up question to check understanding.
+- **Configurable generation** — the Gemini request sets a temperature of `0.4` and a maximum output of `2000` tokens.
+- **Cloud deployment configuration** — the repository includes a Render service definition in `render.yaml`.
 
-## Tech Stack
+## How it works
+
+```mermaid
+flowchart TD
+    A[Learner enters a question] --> B[Select Friendly or Academic]
+    B --> C[Gradio interface]
+    C --> D[Python study_assistant function]
+    D --> E[Google Gen AI SDK]
+    E --> F[Gemini model]
+    F --> G[Answer displayed in Gradio]
+```
+
+1. The learner enters a question.
+2. The learner selects a response style.
+3. The Python function applies the corresponding system instruction.
+4. The Google Gen AI Python SDK sends the instruction and question to the configured Gemini model.
+5. The generated response appears in the Gradio output field.
+
+## Tech stack
 
 | Area | Technology |
 | --- | --- |
 | Language | Python |
-| User interface | Gradio |
+| Interface | Gradio |
 | Generative AI | Google Gemini API |
 | SDK | Google Gen AI Python SDK |
+| Hosting configuration | Render |
 
-## How It Works
-
-1. A learner enters a question in the Gradio interface.
-2. They select the Friendly or Academic personality.
-3. The application applies the matching system instruction.
-4. The Google Gen AI SDK sends the question to the configured Gemini model.
-5. The generated answer is displayed in the interface.
-
-## Project Structure
+## Project structure
 
 ```text
 Study_Assistant/
@@ -39,12 +52,12 @@ Study_Assistant/
 └── render.yaml      # Render service configuration
 ```
 
-## Getting Started
+## Run locally
 
 ### Prerequisites
 
 - Python 3.10 or a compatible recent Python version
-- A Google AI Studio API key with access to the Gemini model configured in the application
+- A Google AI Studio API key with access to the Gemini model configured in `app.py`
 
 ### 1. Clone the repository
 
@@ -55,15 +68,13 @@ cd Study_Assistant
 
 ### 2. Create and activate a virtual environment
 
-**Windows (PowerShell):**
-
+**Windows PowerShell**
 ```powershell
 python -m venv .venv
-.venv\\Scripts\\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 ```
 
-**macOS / Linux:**
-
+**macOS / Linux**
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
@@ -75,61 +86,59 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 4. Configure your API key
+### 4. Configure the Gemini API key
 
-Set the `GEMINI_API_KEY` environment variable before starting the app.
+Set `GEMINI_API_KEY` in your environment before launching the app.
 
-**Windows (PowerShell):**
-
+**Windows PowerShell**
 ```powershell
 $env:GEMINI_API_KEY="your_gemini_api_key"
 ```
 
-**macOS / Linux:**
-
+**macOS / Linux**
 ```bash
 export GEMINI_API_KEY="your_gemini_api_key"
 ```
 
-Keep your API key private. Do not hard-code it in the source code or commit it to GitHub.
+Keep the API key private. Do not hard-code it in the source code or commit it to GitHub.
 
-### 5. Run the application
+### 5. Launch the app
 
 ```bash
 python app.py
 ```
 
-The Gradio server uses port `7860` by default. Open the local URL printed in your terminal (typically `http://localhost:7860`).
+Gradio uses port `7860` by default. Open the local URL printed in your terminal (typically http://localhost:7860).
 
 ## Deployment
 
-The application is configured for Render using `render.yaml`.
+The repository includes a Render web-service definition:
 
-- **Live URL:** [https://study-assistant-8mih.onrender.com](https://study-assistant-8mih.onrender.com)
+- **Live URL:** [Study Assistant on Render](https://study-assistant-8mih.onrender.com)
 - **Build command:** `pip install -r requirements.txt`
 - **Start command:** `python app.py`
-- **Required environment variable:** `GEMINI_API_KEY` (configure it in the Render dashboard; never commit the key).
+- **Environment variable:** configure `GEMINI_API_KEY` in the Render service settings.
 
-Render reported the latest deployment as live on 22 December 2026. The live interface and Gemini response flow should still be tested manually after deployment.
+The application reads the hosting platform's `PORT` environment variable when available. The live link is provided for convenience; availability and Gemini API access can change, so test the deployed app before relying on it for a presentation.
 
-## Configuration
+## Configuration notes
 
-The application reads the Gemini API key from `GEMINI_API_KEY`. It also reads the `PORT` environment variable when provided, which is useful for hosting platforms that assign a port dynamically.
-
-The Gemini model identifier and generation settings are configured in `app.py`.
+- The API key is read from `GEMINI_API_KEY`.
+- The Gemini model identifier and generation settings are defined in `app.py`.
+- The application currently uses a single-question interaction; conversation history is not implemented.
 
 ## Screenshots
 
-Add screenshots of the Gradio question form and example Friendly and Academic responses here to help visitors preview the application.
+Screenshots are not currently included in this README. Add an image of the Gradio input interface and examples of both Friendly and Academic responses when captures are available.
 
-## Possible Enhancements
+## Known limitations and next steps
 
-- Add conversation history so learners can ask follow-up questions in context.
+- Automated tests are not currently included in the repository.
+- Add clear handling for missing or invalid API keys and Gemini service errors.
+- Consider conversation history for multi-turn learning.
 - Add subject-specific study modes and quiz generation.
-- Support document-based question answering.
-- Add automated tests and clearer error handling for missing or invalid API keys.
-- Add response feedback so learners can rate explanation quality.
+- Explore document-based question answering and learner feedback.
 
 ---
 
-Created as a learning project exploring Python, generative AI integration, prompt design, and rapid UI development with Gradio.
+A learning project exploring Python, generative AI integration, prompt design, and rapid interface development with Gradio.
